@@ -4,19 +4,21 @@ import { MapPin } from "lucide-react";
 const members = [
   {
     name: "Annika Jivrajani",
-    role: "Co-Founder",
+    role: "Co-Founder/CEO",
     initials: "A",
     state: "New Jersey",
-    bio: "Placeholder bio sentence one. Placeholder bio sentence two.",
-    photo: "",
+    bio: "",
+    photo: "/team-anaika.jpeg",
+    photoPosition: "50% 40%"
   },
   {
     name: "Ayathi Magesh",
-    role: "Co-Founder",
+    role: "Co-Founder/CEO",
     initials: "A",
     state: "New Jersey",
-    bio: "Placeholder bio sentence one. Placeholder bio sentence two.",
-    photo: "",
+    bio: "",
+    photo: "/team-ayathi.jpeg",
+    photoPosition: "50% 35%"
   },
   {
     name: "Medha Mullapudi",
