@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Financial Futures Foundation"
+version = "1.0.0"
+id = "artifacts/fff-website"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20674
+
+[services.development]
+run = "pnpm --filter @workspace/fff-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fff-website", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fff-website/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20674"
+BASE_PATH = "/"
