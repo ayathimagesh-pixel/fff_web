@@ -1,7 +1,17 @@
 import { PageTransition, FadeIn } from "@/components/PageTransition";
 import { MapPin } from "lucide-react";
 
-const members = [
+type Member = {
+  name: string;
+  role: string;
+  initials: string;
+  state: string;
+  bio: string;
+  photo: string;
+  photoPosition: string;
+};
+
+const members: Member[] = [
   {
     name: "Annika Jivrajani",
     role: "Co-Founder/CEO",
@@ -9,7 +19,7 @@ const members = [
     state: "New Jersey",
     bio: "",
     photo: "/team-anaika.jpeg",
-    photoPosition: "50% 40%"
+    photoPosition: "50% 40%",
   },
   {
     name: "Ayathi Magesh",
@@ -18,41 +28,43 @@ const members = [
     state: "New Jersey",
     bio: "",
     photo: "/team-ayathi.jpeg",
-    photoPosition: "50% 35%"
+    photoPosition: "50% 35%",
   },
   {
     name: "Medha Mullapudi",
-    role: "Finance Team",
+    role: "Curriculum Team",
     initials: "M",
     state: "Maryland",
-    bio: "Placeholder bio sentence one. Placeholder bio sentence two.",
+    bio: "I joined the Financial Futures Foundation because I’m passionate about teaching youth about financial literacy and believe it’s an essential skill that everyone should have. I also strongly believe in advocating for and empowering women in business. These values are at the heart of the Financial Futures Foundation, which is why I was excited to get involved.",
     photo: "",
+    photoPosition: "top",
   },
   {
     name: "Sophia Wong",
-    role: "Finance and AI Team",
+    role: "Editorial Team",
     initials: "SW",
     state: "New Jersey",
     bio: "I joined FFF to help others build the knowledge and confidence needed to make financial decisions and create a strong future. I currently edit videos and interviews that are posted to share useful financial knowledge and inspire others.",
     photo: "/team-sophia.jpg",
-    photoPosition: "center", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "center",
   },
   {
     name: "Sana Shenoy",
-    role: "Website Creator and AI Team",
+    role: "Curriculum Team",
     initials: "SS",
     state: "Maryland",
     bio: "I joined FFF to help make financial education more accessible and engaging for students. I created and designed the FFF website and am also part of the AI Team, where I help develop our curriculum.",
     photo: "/team-sana.jpg",
-    photoPosition: "top", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "top",
   },
   {
     name: "Abhigya Sarmah",
-    role: "Finance Team",
+    role: "Curriculum Team",
     initials: "A",
     state: "Maryland",
-    bio: "Placeholder bio sentence one. Placeholder bio sentence two.",
+    bio: "I joined Financial futures foundation to help spread financial literacy among youth, as it is not covered in schools as much as it should be. I also strongly believe in women empowerment and inspiring young girls to go in to business.",
     photo: "",
+    photoPosition: "top",
   },
   {
     name: "Garline Loyola",
@@ -61,34 +73,34 @@ const members = [
     state: "New Jersey",
     bio: "I use my passions for art, learning, and community building to help support FFF's mission to empower women. I look forward to seeing our community learn, grow, and inspire one another.",
     photo: "/team-garline.jpg",
-    photoPosition: "center", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "center",
   },
   {
     name: "Maya Bhate",
-    role: "Finance and AI Team",
+    role: "Curriculum Team",
     initials: "MB",
     state: "Florida",
     bio: "I joined FFF to help make financial education more accessible while supporting women in business. As a part of the Finance and AI Team, I research and develop curriculum that teaches financial literacy to youth.",
     photo: "/team-maya.jpg",
-    photoPosition: "top", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "top",
   },
   {
     name: "Miki Li",
-    role: "Finance and AI Team",
+    role: "Curriculum Team",
     initials: "ML",
     state: "Connecticut",
     bio: "I primarily joined FFF because I just love helping out, and research to me is really fun. I think it's really important for young people to be educated, and I believe that financial literacy is one of the most important skills young people can develop.",
     photo: "/team-miki.jpg",
-    photoPosition: "top", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "top",
   },
   {
     name: "Emma Speeney",
-    role: "Social Media and Creative Team",
+    role: "Social Media",
     initials: "ES",
     state: "New Jersey",
     bio: "I joined FFF because as a woman in business, I've seen firsthand how little we are recognized, and want to amplify female voices while teaching the younger generation. I help run the social media and creative aspect of the financial curriculum for FFF.",
     photo: "/team-emma.jpg",
-    photoPosition: "top", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "top",
   },
   {
     name: "Ria Kalra",
@@ -97,36 +109,117 @@ const members = [
     state: "New Jersey",
     bio: "I joined FFF because I want to help others deepen their understanding of finance and develop the knowledge needed to make informed financial decisions. As a member of the Creative Team, I contribute by creating engaging content and helping spread the organization's mission.",
     photo: "/team-ria.jpg",
-    photoPosition: "top", // e.g. "top", "center", "bottom", "50% 20%"
-  },
-  {
-    name: "Sujata",
-    role: "Placeholder Role",
-    initials: "S",
-    state: "New Jersey",
-    bio: "Placeholder bio sentence one. Placeholder bio sentence two.",
-    photo: "",
+    photoPosition: "top",
   },
   {
     name: "Arshya Aggarwal",
-    role: "AI Team",
+    role: "Curriculum Team",
     initials: "AA",
     state: "New Jersey",
     bio: "I joined FFF because I am passionate about educating youth about financial literacy, as I believe it is an essential skill that everyone should have. I strongly believe in advocating for and empowering women in business settings, values that are at the core of the Financial Futures Foundation.",
     photo: "/team-arshya.jpg",
-    photoPosition: "center", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "center",
   },
   {
     name: "Shruthi Sridhar",
-    role: "Finance Team",
+    role: "Curriculum Team",
     initials: "SS",
     state: "New Jersey",
     bio: "I joined FFF so I can make a difference in the community and use my knowledge of finance to help others. My goal is to spread financial awareness through this organization and make financial literacy engaging for everyone to learn!",
     photo: "/team-shruthi.jpg",
-    photoPosition: "top", // e.g. "top", "center", "bottom", "50% 20%"
+    photoPosition: "top",
+  },
+  {
+    name: "Amrutha Giri",
+    role: "Curriculum Team",
+    initials: "AG",
+    state: "Massachusetts",
+    bio: "I joined FFF because I care about making financial literacy more accessible to young people. I really admire how FFF advocates for teen financial literacy and also gives women in business a platform to share their stories and showing young women that they can pursue careers in business themselves.",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Aminah E. Harmon",
+    role: "Curriculum Team",
+    initials: "AEH",
+    state: "Missouri",
+    bio: "I joined FFF because I really liked the idea of empowering female youth leaders. Growing up surrounded by strong female businesswomen in my family has always inspired me to become one myself. I really can't wait to have FFF become an avenue for me to encourage that in other girls and support the belief that as a woman they can thrive in leadership positions.",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Fiona Lin",
+    role: "Curriculum Team",
+    initials: "FL",
+    state: "New Jersey",
+    bio: "I joined FFF because I want to share the finance knowledge I have with others and am currently pursuing business in the future. I think financial literacy is an important skill that every student should have, and I want to help make it easier and more interesting to learn for students. I also hope to contribute my ideas and gain leadership experience while making a positive impact through FFF.",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Emily Chen",
+    role: "Curriculum Team",
+    initials: "EC",
+    state: "New Jersey",
+    bio: "I joined the Financial Futures Foundation to gain more experience in marketing. I hope to spread awareness of this foundation and reach more students who are interested in learning about finance. I want to share the finance knowledge I have with others and am currently pursuing business in the future. I think financial literacy is an important skill that every student should have, and I want to help make it easier and more interesting to learn for students. I also hope to contribute my ideas and gain leadership experience while making a positive impact through FFF.",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Tanvi Bhandary",
+    role: "Curriculum Team",
+    initials: "TB",
+    state: "New Jersey",
+    bio: "I joined Financial Futures Foundation because I believe that financial literacy is an important life skill that students should understand from a young age. I’m excited to help make learning about money something that feels practical, approachable, and useful for students!",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Maryam Hadi",
+    role: "Curriculum Team",
+    initials: "MH",
+    state: "California",
+    bio: "I joined the Financial Futures Foundation to gain more experience, help others, and have the opportunity to share my ideas. I also want to learn more about leadership, teamwork, and different areas of finance, since I’m interested in studying finance in the future. I’m excited to grow my skills, learn new things, and make a positive impact through FFF.",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Michelle",
+    role: "Curriculum Team",
+    initials: "M",
+    state: "Texas",
+    bio: "I joined FFF because I am eager to teach others about financial skills while learning myself and serving my community!",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Alina Giri",
+    role: "Curriculum Team",
+    initials: "AG",
+    state: "Lalitpur, Nepal",
+    bio: "I joined FFF because I am eager to teach others about financial skills. I have always had a keen interest in finance, business and management. Discovering FFF and witnessing the work they have done compelled me to be part of the effort. With strong desire I want to contribute in any way possible.",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Athena Malhotra",
+    role: "Curriculum Team",
+    initials: "AM",
+    state: "New Jersey",
+    bio: "I joined FFF because I am eager to teach others about financial skills while learning myself and serving my community!",
+    photo: "",
+    photoPosition: "top",
+  },
+  {
+    name: "Ameila Hayathi",
+    role: "Curriculum Team",
+    initials: "AH",
+    state: "Chennai, India",
+    bio: "I joined FFF to help other amazing women discover their own potential and make their life their own instead of being oppressed by social constraints.",
+    photo: "",
+    photoPosition: "top",
   },
 ];
-
 export default function MeetTheTeam() {
   return (
     <PageTransition className="flex flex-col flex-1 pt-20">
@@ -153,7 +246,7 @@ export default function MeetTheTeam() {
                   <div className="aspect-square bg-navy/5 relative flex items-center justify-center border-b border-border overflow-hidden">
                     {member.photo ? (
                       <img
-                        src={member.photo}
+                        src={member.photo || '/placeholder-team.svg'}
                         alt={member.name}
                         className="w-full h-full object-cover"
                         style={{
